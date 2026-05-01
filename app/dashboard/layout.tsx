@@ -6,10 +6,10 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <div className="flex min-h-screen flex-col lg:flex-row">
+    <div className="h-screen overflow-hidden bg-background text-foreground">
+      <div className="flex h-full min-h-0 flex-col overflow-hidden lg:flex-row">
         <DashboardSidebar />
-        <div className="flex min-h-screen min-w-0 flex-1 flex-col">{children}</div>
+        <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">{children}</div>
       </div>
     </div>
   );

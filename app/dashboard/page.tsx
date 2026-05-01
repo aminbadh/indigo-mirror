@@ -76,10 +76,10 @@ export default function DashboardPage() {
   const { label, variant } = sentimentMap[DEMO_INSIGHT.sentiment];
 
   return (
-    <>
-      <DashboardHeader activeProject={ACTIVE_PROJECT} projects={SURVEY_PROJECTS} />
+    <div className="flex h-full min-h-0 flex-1 flex-col overflow-hidden">
+      <DashboardHeader activeProject={ACTIVE_PROJECT} />
 
-      <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-8 px-6 py-8 lg:px-8 lg:py-10">
+      <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-8 overflow-y-auto px-6 py-8 lg:px-8 lg:py-10">
       <section className="flex flex-col gap-4 rounded-[28px] border border-primary/15 bg-gradient-to-br from-primary/5 to-transparent p-6 shadow-[0_4px_24px_rgba(91,107,222,0.08)]">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
           <div className="space-y-3">
@@ -274,6 +274,6 @@ export default function DashboardPage() {
         </div>
       </section>
       </main>
-    </>
+    </div>
   );
 }
