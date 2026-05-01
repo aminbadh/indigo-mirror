@@ -107,7 +107,7 @@ export function DashboardSidebar() {
               priority
             />
             <div className="pb-1">
-              <p className="text-[10px] uppercase tracking-[0.28em] text-muted-foreground">
+              <p className="font-label text-[10px] uppercase tracking-[0.28em] text-muted-foreground">
                 Indigo Mirror
               </p>
               <p className="text-xs text-muted-foreground/80">Customer insight workspace</p>
@@ -115,7 +115,7 @@ export function DashboardSidebar() {
           </div>
 
           <div className="hidden rounded-3xl border border-primary/20 bg-[radial-gradient(circle_at_top_left,rgba(124,92,255,0.18),transparent_38%),linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0))] p-4 lg:block">
-            <p className="text-[11px] uppercase tracking-[0.28em] text-muted-foreground">
+            <p className="font-label text-[11px] uppercase tracking-[0.28em] text-muted-foreground">
               Active survey
             </p>
             <button
@@ -144,7 +144,7 @@ export function DashboardSidebar() {
       </div>
 
       <div className="mt-6 hidden lg:block">
-        <p className="mb-3 text-[11px] uppercase tracking-[0.28em] text-muted-foreground">
+        <p className="font-label mb-3 text-[11px] uppercase tracking-[0.28em] text-muted-foreground">
           Navigation
         </p>
         <nav className="space-y-1.5">
@@ -181,7 +181,7 @@ export function DashboardSidebar() {
         <div className="rounded-3xl border border-border/80 bg-background/30 p-4">
           <div className="flex items-center justify-between gap-3">
             <div>
-              <p className="text-[11px] uppercase tracking-[0.28em] text-muted-foreground">
+              <p className="font-label text-[11px] uppercase tracking-[0.28em] text-muted-foreground">
                 Survey portfolio
               </p>
               <p className="mt-1 text-sm font-medium text-foreground">{SURVEY_PROJECTS.length} projects</p>

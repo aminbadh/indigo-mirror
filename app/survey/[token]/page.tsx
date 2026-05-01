@@ -70,7 +70,7 @@ export default function SurveyPage() {
       <main className="flex-1 px-6 py-8 max-w-md mx-auto w-full">
         {/* Store + intro */}
         <div className="mb-8 space-y-1">
-          <p className="text-xs uppercase tracking-widest text-muted-foreground font-medium">
+          <p className="font-label text-xs uppercase tracking-widest text-muted-foreground font-medium">
             {STORE_NAME}
           </p>
           <h1 className="text-2xl font-semibold leading-tight">

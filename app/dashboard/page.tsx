@@ -114,7 +114,7 @@ export default function DashboardPage() {
           <div className="grid gap-4 md:grid-cols-3 xl:grid-cols-4">
             <Card className="border border-border/70 bg-background/35 py-0">
               <CardContent className="space-y-3 px-5 py-5">
-                <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.24em] text-muted-foreground">
+                <div className="font-label flex items-center gap-2 text-[11px] uppercase tracking-[0.24em] text-muted-foreground">
                   <Users className="h-3.5 w-3.5" />
                   Responses
                 </div>
@@ -125,7 +125,7 @@ export default function DashboardPage() {
 
             <Card className="border border-border/70 bg-background/35 py-0">
               <CardContent className="space-y-3 px-5 py-5">
-                <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.24em] text-muted-foreground">
+                <div className="font-label flex items-center gap-2 text-[11px] uppercase tracking-[0.24em] text-muted-foreground">
                   <TrendingDown className="h-3.5 w-3.5" />
                   Avg. score
                 </div>
@@ -139,7 +139,7 @@ export default function DashboardPage() {
 
             <Card className="border border-border/70 bg-background/35 py-0">
               <CardContent className="space-y-3 px-5 py-5">
-                <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.24em] text-muted-foreground">
+                <div className="font-label flex items-center gap-2 text-[11px] uppercase tracking-[0.24em] text-muted-foreground">
                   <Layers3 className="h-3.5 w-3.5" />
                   Portfolio
                 </div>
@@ -150,7 +150,7 @@ export default function DashboardPage() {
 
             <Card className="border border-border/70 bg-background/35 py-0">
               <CardContent className="space-y-3 px-5 py-5">
-                <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.24em] text-muted-foreground">
+                <div className="font-label flex items-center gap-2 text-[11px] uppercase tracking-[0.24em] text-muted-foreground">
                   <Clock className="h-3.5 w-3.5" />
                   Last update
                 </div>
@@ -214,7 +214,7 @@ export default function DashboardPage() {
                   </div>
 
                   <div className="rounded-2xl border border-border/80 bg-background/35 p-4">
-                    <p className="text-[11px] uppercase tracking-[0.24em] text-muted-foreground">
+                    <p className="font-label text-[11px] uppercase tracking-[0.24em] text-muted-foreground">
                       Project focus
                     </p>
                     <p className="mt-2 text-lg font-medium text-foreground">{ACTIVE_PROJECT.focus}</p>
@@ -244,7 +244,7 @@ export default function DashboardPage() {
               <CardHeader className="pb-3 pt-6">
                 <div className="flex items-center justify-between gap-3">
                   <div>
-                    <p className="text-[11px] uppercase tracking-[0.24em] text-muted-foreground">
+                    <p className="font-label text-[11px] uppercase tracking-[0.24em] text-muted-foreground">
                       Survey selector
                     </p>
                     <CardTitle className="mt-2 text-xl">Project portfolio</CardTitle>
@@ -291,7 +291,7 @@ export default function DashboardPage() {
 
             <Card className="border border-border/80 py-0">
               <CardHeader className="pb-3 pt-6">
-                <p className="text-[11px] uppercase tracking-[0.24em] text-muted-foreground">
+                <p className="font-label text-[11px] uppercase tracking-[0.24em] text-muted-foreground">
                   Next surfaces
                 </p>
                 <CardTitle className="text-xl">What this structure unlocks</CardTitle>
