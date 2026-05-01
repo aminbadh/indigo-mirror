@@ -1,3 +1,5 @@
+"use client";
+
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -73,11 +75,13 @@ function ScoreBar({ score, max = 5 }: { score: number; max?: number }) {
 }
 
 export default function DashboardPage() {
+  const projects = SURVEY_PROJECTS;
+  const activeProject = ACTIVE_PROJECT;
   const { label, variant } = sentimentMap[DEMO_INSIGHT.sentiment];
 
   return (
     <div className="flex h-full min-h-0 flex-1 flex-col overflow-hidden">
-      <DashboardHeader activeProject={ACTIVE_PROJECT} />
+      <DashboardHeader activeProject={activeProject} projects={projects} />
 
       <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-8 overflow-y-auto px-6 py-8 lg:px-8 lg:py-10">
       <section className="flex flex-col gap-4 rounded-[28px] border border-primary/15 bg-gradient-to-br from-primary/5 to-transparent p-6 shadow-[0_4px_24px_rgba(91,107,222,0.08)]">
@@ -148,7 +152,7 @@ export default function DashboardPage() {
                 <Layers3 className="h-3.5 w-3.5" />
                 Portfolio
               </div>
-              <p className="text-4xl font-semibold text-primary">{SURVEY_PROJECTS.length}</p>
+              <p className="text-4xl font-semibold text-primary">{projects.length}</p>
               <p className="text-sm text-muted-foreground">Surveys tracked as separate dashboard projects.</p>
             </CardContent>
           </Card>
@@ -189,8 +193,8 @@ export default function DashboardPage() {
 
                 <div className="rounded-2xl border border-border bg-card px-4 py-3 text-sm">
                   <p className="font-label text-[10px] uppercase tracking-[0.24em] text-muted-foreground">Active project</p>
-                  <p className="mt-1 font-medium text-foreground">{ACTIVE_PROJECT.name}</p>
-                  <p className="text-muted-foreground">{ACTIVE_PROJECT.status}</p>
+                  <p className="mt-1 font-medium text-foreground">{activeProject.name}</p>
+                  <p className="text-muted-foreground">{activeProject.status}</p>
                 </div>
               </div>
 
@@ -214,7 +218,7 @@ export default function DashboardPage() {
 
               <div className="rounded-2xl border border-primary/15 bg-primary/[0.04] p-4">
                 <p className="font-label text-[11px] uppercase tracking-[0.24em] text-muted-foreground">Project focus</p>
-                <p className="mt-2 text-lg font-medium text-foreground">{ACTIVE_PROJECT.focus}</p>
+                <p className="mt-2 text-lg font-medium text-foreground">{activeProject.focus}</p>
                 <p className="mt-3 text-sm leading-6 text-muted-foreground">
                   This survey is the current source of truth for the insight card. Future pages can branch from this same project context without changing the dashboard shell.
                 </p>

@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
@@ -6,13 +8,13 @@ import { cn } from "@/lib/utils";
 import {
   ClipboardList,
   LayoutDashboard,
-  MessageSquareQuote,
   ChevronDown,
   Plus,
   QrCode,
   Settings2,
   Sparkles,
 } from "lucide-react";
+import { usePathname } from "next/navigation";
 
 type SurveyProject = {
   id: string;
@@ -26,7 +28,6 @@ type NavItem = {
   label: string;
   href: string;
   icon: React.ComponentType<{ className?: string }>;
-  active?: boolean;
   badge?: string;
 };
 
@@ -35,23 +36,17 @@ const NAV_ITEMS: NavItem[] = [
     label: "Overview",
     href: "/dashboard",
     icon: LayoutDashboard,
-    active: true,
+  },
+  {
+    label: "Mirror AI",
+    href: "/dashboard/mirror-ai",
+    icon: Sparkles,
   },
   {
     label: "Survey Builder",
     href: "#",
     icon: ClipboardList,
     badge: "Soon",
-  },
-  {
-    label: "Responses",
-    href: "#",
-    icon: MessageSquareQuote,
-  },
-  {
-    label: "Insights",
-    href: "#",
-    icon: Sparkles,
   },
   {
     label: "QR & Distribution",
@@ -68,7 +63,7 @@ const NAV_ITEMS: NavItem[] = [
 export const SURVEY_PROJECTS: SurveyProject[] = [
   {
     id: "checkout-recovery",
-    name: "Checkout Recovery Pulse",
+    name: "Checkout Customer Experience",
     status: "Live now",
     responses: 10,
     focus: "Queue time and payment flow",
@@ -92,6 +87,7 @@ export const SURVEY_PROJECTS: SurveyProject[] = [
 export const ACTIVE_PROJECT = SURVEY_PROJECTS[0];
 
 export function DashboardSidebar() {
+  const pathname = usePathname();
   return (
     <aside className="flex h-full w-full flex-col border-b border-border bg-muted px-5 py-5 lg:w-72 lg:border-b-0 lg:border-r lg:overflow-y-auto lg:overscroll-contain">
       <div className="flex items-center justify-between gap-3 lg:block">
@@ -127,6 +123,7 @@ export function DashboardSidebar() {
         <nav className="space-y-0.5">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
+            const isActive = pathname === item.href || (pathname.startsWith(item.href + "/") && item.href !== "/dashboard");
 
             return (
               <Link
@@ -134,7 +131,7 @@ export function DashboardSidebar() {
                 href={item.href}
                 className={cn(
                   "flex items-center justify-between rounded-xl px-3 py-2.5 text-sm transition-colors",
-                  item.active
+                  isActive
                     ? "bg-primary/10 font-medium text-primary"
                     : "text-muted-foreground hover:bg-card hover:text-foreground"
                 )}
