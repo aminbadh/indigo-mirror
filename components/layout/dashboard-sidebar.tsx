@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import {
   BarChart3,
-  ChevronDown,
   ClipboardList,
   LayoutDashboard,
   MessageSquareQuote,
@@ -94,45 +93,23 @@ export const ACTIVE_PROJECT = SURVEY_PROJECTS[0];
 
 export function DashboardSidebar() {
   return (
-    <aside className="flex w-full flex-col border-b border-border/80 bg-card/95 px-5 py-5 backdrop-blur supports-[backdrop-filter]:bg-card/80 lg:min-h-screen lg:w-80 lg:border-b-0 lg:border-r">
+    <aside className="flex w-full flex-col border-b border-border bg-muted px-5 py-5 lg:min-h-screen lg:w-72 lg:border-b-0 lg:border-r">
       <div className="flex items-center justify-between gap-3 lg:block">
-        <div className="space-y-4">
+        <div className="space-y-5">
           <div className="flex items-end gap-3">
             <Image
               src="/assets/indigo_logo_dark.png"
               alt="Indigo Company"
-              width={110}
-              height={31}
-              style={{ height: "auto" }}
+              width={100}
+              height={28}
+              style={{ width: "auto", height: "auto" }}
               priority
             />
-            <div className="pb-1">
-              <p className="font-label text-[10px] uppercase tracking-[0.28em] text-muted-foreground">
+            <div className="pb-0.5">
+              <p className="font-label text-[9px] uppercase tracking-[0.28em] text-muted-foreground">
                 Indigo Mirror
               </p>
-              <p className="text-xs text-muted-foreground/80">Customer insight workspace</p>
-            </div>
-          </div>
-
-          <div className="hidden rounded-3xl border border-primary/20 bg-[radial-gradient(circle_at_top_left,rgba(124,92,255,0.18),transparent_38%),linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0))] p-4 lg:block">
-            <p className="font-label text-[11px] uppercase tracking-[0.28em] text-muted-foreground">
-              Active survey
-            </p>
-            <button
-              type="button"
-              className="mt-3 flex w-full items-start justify-between rounded-2xl border border-primary/25 bg-primary/10 px-4 py-4 text-left"
-            >
-              <div className="min-w-0 space-y-1">
-                <p className="truncate text-base font-semibold text-foreground">{ACTIVE_PROJECT.name}</p>
-                <p className="text-sm text-muted-foreground">{ACTIVE_PROJECT.focus}</p>
-              </div>
-              <ChevronDown className="mt-1 h-4 w-4 shrink-0 text-muted-foreground" />
-            </button>
-            <div className="mt-3 flex items-center gap-2 text-xs text-muted-foreground">
-              <Badge variant="secondary" className="rounded-full px-2.5 py-0.5 text-[11px]">
-                {ACTIVE_PROJECT.status}
-              </Badge>
-              <span>{ACTIVE_PROJECT.responses} responses</span>
+              <p className="text-[11px] text-muted-foreground/70">Customer insight workspace</p>
             </div>
           </div>
         </div>
@@ -144,10 +121,10 @@ export function DashboardSidebar() {
       </div>
 
       <div className="mt-6 hidden lg:block">
-        <p className="font-label mb-3 text-[11px] uppercase tracking-[0.28em] text-muted-foreground">
+        <p className="font-label mb-2 text-[10px] uppercase tracking-[0.28em] text-muted-foreground">
           Navigation
         </p>
-        <nav className="space-y-1.5">
+        <nav className="space-y-0.5">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
 
@@ -156,10 +133,10 @@ export function DashboardSidebar() {
                 key={item.label}
                 href={item.href}
                 className={cn(
-                  "flex items-center justify-between rounded-2xl px-3 py-3 text-sm transition-colors",
+                  "flex items-center justify-between rounded-xl px-3 py-2.5 text-sm transition-colors",
                   item.active
-                    ? "bg-primary/12 text-foreground ring-1 ring-primary/20"
-                    : "text-muted-foreground hover:bg-background/50 hover:text-foreground"
+                    ? "bg-primary/10 font-medium text-primary"
+                    : "text-muted-foreground hover:bg-card hover:text-foreground"
                 )}
               >
                 <span className="flex items-center gap-3">
@@ -178,10 +155,10 @@ export function DashboardSidebar() {
       </div>
 
       <div className="mt-6 hidden lg:block">
-        <div className="rounded-3xl border border-border/80 bg-background/30 p-4">
+        <div className="rounded-2xl border border-border bg-card p-4">
           <div className="flex items-center justify-between gap-3">
             <div>
-              <p className="font-label text-[11px] uppercase tracking-[0.28em] text-muted-foreground">
+              <p className="font-label text-[10px] uppercase tracking-[0.28em] text-muted-foreground">
                 Survey portfolio
               </p>
               <p className="mt-1 text-sm font-medium text-foreground">{SURVEY_PROJECTS.length} projects</p>
@@ -189,21 +166,21 @@ export function DashboardSidebar() {
             <BarChart3 className="h-4 w-4 text-primary" />
           </div>
 
-          <div className="mt-4 space-y-2">
+          <div className="mt-3 space-y-1.5">
             {SURVEY_PROJECTS.map((project) => (
               <button
                 key={project.id}
                 type="button"
                 className={cn(
-                  "flex w-full items-center justify-between rounded-2xl border px-3 py-3 text-left transition-colors",
+                  "flex w-full items-center justify-between rounded-xl border px-3 py-2.5 text-left transition-colors",
                   project.id === ACTIVE_PROJECT.id
-                    ? "border-primary/25 bg-primary/10"
-                    : "border-border/80 bg-background/40 hover:bg-background/60"
+                    ? "border-primary/20 bg-primary/[0.06] text-primary"
+                    : "border-transparent hover:border-border hover:bg-muted"
                 )}
               >
                 <div className="min-w-0">
                   <p className="truncate text-sm font-medium text-foreground">{project.name}</p>
-                  <p className="text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
+                  <p className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
                     {project.status}
                   </p>
                 </div>
@@ -215,12 +192,12 @@ export function DashboardSidebar() {
       </div>
 
       <div className="mt-auto hidden lg:block">
-        <div className="rounded-3xl border border-border/80 bg-background/30 p-4">
+        <div className="rounded-2xl border border-border bg-card p-4">
           <p className="text-sm font-medium text-foreground">Ready for more pages</p>
-          <p className="mt-2 text-sm leading-6 text-muted-foreground">
-            This shell is set up for Overview, Builder, Responses, Insights, QR, and Settings as separate routes.
+          <p className="mt-1.5 text-xs leading-5 text-muted-foreground">
+            Overview, Builder, Responses, Insights, QR, and Settings as separate routes.
           </p>
-          <Button className="mt-4 w-full gap-2">
+          <Button className="mt-3 w-full gap-2" size="sm">
             <Plus className="h-4 w-4" />
             Create survey
           </Button>
