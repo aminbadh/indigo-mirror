@@ -44,9 +44,8 @@ const NAV_ITEMS: NavItem[] = [
   },
   {
     label: "Survey Builder",
-    href: "#",
+    href: "/dashboard/survey-builder",
     icon: ClipboardList,
-    badge: "Soon",
   },
   {
     label: "QR & Distribution",

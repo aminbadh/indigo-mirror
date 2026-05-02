@@ -62,7 +62,7 @@ export default function SurveyPage() {
           alt="Indigo Company"
           width={88}
           height={25}
-          style={{ height: "auto" }}
+          style={{ width: "auto", height: "auto" }}
           priority
         />
       </header>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { DashboardHeader } from "@/components/layout/dashboard-header";
 import { ACTIVE_PROJECT, SURVEY_PROJECTS } from "@/components/layout/dashboard-sidebar";
@@ -36,6 +36,11 @@ export default function QrDistributionPage() {
   const [location, setLocation] = useState(LOCATION_OPTIONS[0]);
   const [channel, setChannel] = useState(CHANNEL_OPTIONS[0]);
   const [justCopied, setJustCopied] = useState(false);
+  const origin = useSyncExternalStore(
+    () => () => {},
+    () => window.location.origin,
+    () => ""
+  );
 
   const campaignLabel = useMemo(() => `${location} - ${channel}`, [location, channel]);
 
@@ -57,9 +62,9 @@ export default function QrDistributionPage() {
   const shortUrl = useMemo(() => `/r/${shortCode}`, [shortCode]);
 
   const qrImageUrl = useMemo(() => {
-    const payload = `https://indigo-mirror.demo${shortUrl}`;
+    const payload = `${origin}${shortUrl}`;
     return `https://api.qrserver.com/v1/create-qr-code/?size=420x420&data=${encodeURIComponent(payload)}`;
-  }, [shortUrl]);
+  }, [origin, shortUrl]);
 
   const metadataPayload = useMemo(
     () => ({ label: campaignLabel, channel, surveyPath: distributionUrl, shortUrl, token }),
@@ -157,12 +162,19 @@ export default function QrDistributionPage() {
                   {justCopied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
                   {justCopied ? "Copied" : "Copy full URL"}
                 </Button>
-                <Link href={shortUrl} className={cn(buttonVariants({ variant: "outline" }), "gap-2 border-border/80 bg-background/40")}>
+                <Link
+                  href={shortUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={cn(buttonVariants({ variant: "outline" }), "gap-2 border-border/80 bg-background/40")}
+                >
                   <ExternalLink className="h-4 w-4" />
                   Open short URL
                 </Link>
                 <Link
                   href={distributionUrl}
+                  target="_blank"
+                  rel="noreferrer"
                   className={cn(buttonVariants({ variant: "outline" }), "gap-2 border-border/80 bg-background/40")}
                 >
                   <ExternalLink className="h-4 w-4" />
