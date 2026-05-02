@@ -9,16 +9,11 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { buildShortCode } from "@/lib/short-links";
+import { DEFAULT_STORE, STORES } from "@/lib/stores";
 import { cn } from "@/lib/utils";
 import { Check, Copy, ExternalLink, ScanLine, Share2 } from "lucide-react";
 
 const CHANNEL_OPTIONS = ["In-store poster", "Counter sticker", "Receipt footer", "Instagram story"];
-const LOCATION_OPTIONS = [
-  "ZARA (Geant Tunis City)",
-  "ZARA (Tunisia Mall, Lac)",
-  "PULL&BEAR (Sfax, Mall Of Sfax)",
-  "ZARA (Mall Of Sousse)",
-];
 
 function slugify(value: string) {
   return value
@@ -33,7 +28,7 @@ export default function QrDistributionPage() {
   const projects = SURVEY_PROJECTS;
   const activeProject = ACTIVE_PROJECT;
 
-  const [location, setLocation] = useState(LOCATION_OPTIONS[0]);
+  const [location, setLocation] = useState(DEFAULT_STORE.label);
   const [channel, setChannel] = useState(CHANNEL_OPTIONS[0]);
   const [justCopied, setJustCopied] = useState(false);
   const origin = useSyncExternalStore(
@@ -125,9 +120,9 @@ export default function QrDistributionPage() {
                     onChange={(e) => setLocation(e.target.value)}
                     className="h-10 w-full rounded-lg border border-input bg-transparent px-2.5 py-1 text-sm outline-none transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
                   >
-                    {LOCATION_OPTIONS.map((option) => (
-                      <option key={option} value={option}>
-                        {option}
+                    {STORES.map((store) => (
+                      <option key={store.id} value={store.label}>
+                        {store.label}
                       </option>
                     ))}
                   </select>
