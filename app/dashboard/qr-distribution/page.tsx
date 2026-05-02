@@ -7,6 +7,7 @@ import { ACTIVE_PROJECT, SURVEY_PROJECTS } from "@/components/layout/dashboard-s
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { buildShortCode } from "@/lib/short-links";
 import { DEFAULT_STORE, STORES } from "@/lib/stores";
@@ -30,6 +31,10 @@ export default function QrDistributionPage() {
 
   const [location, setLocation] = useState(DEFAULT_STORE.label);
   const [channel, setChannel] = useState(CHANNEL_OPTIONS[0]);
+  const [productCodes, setProductCodes] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [previewMode, setPreviewMode] = useState<"short" | "full">("short");
   const [justCopied, setJustCopied] = useState(false);
   const origin = useSyncExternalStore(
     () => () => {},
@@ -44,27 +49,74 @@ export default function QrDistributionPage() {
     return `${base}-v1`;
   }, [campaignLabel]);
 
+  const parsedProductCodes = useMemo(
+    () =>
+      productCodes
+        .split(",")
+        .map((code) => code.trim())
+        .filter(Boolean),
+    [productCodes]
+  );
+
   const distributionUrl = useMemo(() => {
-    const params = new URLSearchParams({
-      location,
-      channel,
-      campaign: campaignLabel,
-    });
+    const params = new URLSearchParams();
+    params.set("location", location);
+    params.set("channel", channel);
+    params.set("campaign", campaignLabel);
+
+    if (parsedProductCodes.length > 0) {
+      params.set("productCodes", parsedProductCodes.join(","));
+    }
+
+    if (email.trim()) {
+      params.set("email", email.trim());
+    }
+
+    if (phone.trim()) {
+      params.set("phone", phone.trim());
+    }
+
     return `/survey/${token}?${params.toString()}`;
-  }, [campaignLabel, channel, location, token]);
+  }, [campaignLabel, channel, email, location, parsedProductCodes, phone, token]);
 
   const shortCode = useMemo(() => buildShortCode(location, channel), [location, channel]);
-  const shortUrl = useMemo(() => `/r/${shortCode}`, [shortCode]);
+  const shortUrl = useMemo(() => {
+    const query = distributionUrl.split("?")[1];
+    return query ? `/r/${shortCode}?${query}` : `/r/${shortCode}`;
+  }, [distributionUrl, shortCode]);
+  const shortUrlClean = useMemo(() => `/r/${shortCode}`, [shortCode]);
+  const previewUrl = useMemo(
+    () => (previewMode === "short" ? shortUrlClean : distributionUrl),
+    [distributionUrl, previewMode, shortUrlClean]
+  );
 
   const qrImageUrl = useMemo(() => {
-    const payload = `${origin}${shortUrl}`;
+    const payload = `${origin}${previewUrl}`;
     return `https://api.qrserver.com/v1/create-qr-code/?size=420x420&data=${encodeURIComponent(payload)}`;
-  }, [origin, shortUrl]);
+  }, [origin, previewUrl]);
 
-  const metadataPayload = useMemo(
-    () => ({ label: campaignLabel, channel, surveyPath: distributionUrl, shortUrl, token }),
-    [campaignLabel, channel, distributionUrl, shortUrl, token]
-  );
+  const metadataPayload = useMemo(() => {
+    const identity: { email?: string; phone?: string } = {};
+
+    if (email.trim()) {
+      identity.email = email.trim();
+    }
+
+    if (phone.trim()) {
+      identity.phone = phone.trim();
+    }
+
+    return {
+      label: campaignLabel,
+      location,
+      channel,
+      productCodes: parsedProductCodes,
+      identity,
+      surveyPath: distributionUrl,
+      shortUrl,
+      token,
+    };
+  }, [campaignLabel, channel, distributionUrl, email, location, parsedProductCodes, phone, shortUrl, token]);
 
   const copySurveyPath = async () => {
     try {
@@ -145,6 +197,46 @@ export default function QrDistributionPage() {
                 </div>
               </div>
 
+              <div className="grid gap-4 md:grid-cols-2">
+                <div className="space-y-2 md:col-span-2">
+                  <Label htmlFor="product-codes">Product codes</Label>
+                  <Input
+                    id="product-codes"
+                    value={productCodes}
+                    onChange={(e) => setProductCodes(e.target.value)}
+                    placeholder="e.g. 302918, 483020, 771245"
+                    className="h-10"
+                  />
+                  <p className="text-xs text-muted-foreground">
+                    Optional. Use comma-separated codes for now. Later this can be populated directly from the cashier flow.
+                  </p>
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="email">Customer email</Label>
+                  <Input
+                    id="email"
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="Optional email"
+                    className="h-10"
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="phone">Customer phone</Label>
+                  <Input
+                    id="phone"
+                    type="tel"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    placeholder="Optional phone number"
+                    className="h-10"
+                  />
+                </div>
+              </div>
+
               <div className="rounded-xl border border-border bg-background/30 p-3">
                 <p className="font-label text-[10px] uppercase tracking-[0.24em] text-muted-foreground">Metadata payload</p>
                 <pre className="mt-2 overflow-x-auto text-xs leading-5 text-foreground">
@@ -181,8 +273,29 @@ export default function QrDistributionPage() {
 
           <Card className="border border-border/80 py-0">
             <CardHeader className="pt-6 pb-3">
-              <p className="font-label text-[11px] uppercase tracking-[0.24em] text-muted-foreground">Live output</p>
-              <CardTitle className="text-xl">QR preview</CardTitle>
+              <div className="flex items-center justify-between gap-3">
+                <div>
+                  <p className="font-label text-[11px] uppercase tracking-[0.24em] text-muted-foreground">Live output</p>
+                  <CardTitle className="text-xl">QR preview</CardTitle>
+                </div>
+                <div className="inline-flex items-center gap-1 rounded-full border border-border bg-background/60 p-1">
+                  {(["short", "full"] as const).map((mode) => (
+                    <button
+                      key={mode}
+                      type="button"
+                      onClick={() => setPreviewMode(mode)}
+                      className={cn(
+                        "rounded-full px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] transition-all",
+                        previewMode === mode
+                          ? "bg-primary text-primary-foreground shadow-sm"
+                          : "text-muted-foreground hover:bg-background hover:text-foreground"
+                      )}
+                    >
+                      {mode}
+                    </button>
+                  ))}
+                </div>
+              </div>
             </CardHeader>
             <CardContent className="space-y-4 pb-6">
               <div className="rounded-2xl border border-border bg-card p-4">
@@ -193,6 +306,18 @@ export default function QrDistributionPage() {
                 />
               </div>
 
+              <div className="rounded-xl border border-border bg-background/30 p-3">
+                <p className="font-label text-[10px] uppercase tracking-[0.24em] text-muted-foreground">
+                  {previewMode === "short" ? "Short URL preview" : "Full URL preview"}
+                </p>
+                <p className="mt-2 break-all text-xs leading-5 text-foreground">{previewUrl}</p>
+                <p className="mt-2 text-xs text-muted-foreground">
+                  {previewMode === "short"
+                    ? "Use this mode to show the clean stable QR destination your shortener will own."
+                    : "Use this mode to show how the full survey URL changes as metadata is added."}
+                </p>
+              </div>
+
               <div className="space-y-2 text-sm text-muted-foreground">
                 <p className="flex items-center gap-2 text-foreground">
                   <ScanLine className="h-4 w-4 text-primary" />
@@ -200,12 +325,18 @@ export default function QrDistributionPage() {
                 </p>
                 <p className="flex items-center gap-2">
                   <Share2 className="h-4 w-4 text-primary" />
-                  Short: <span className="text-foreground">{shortUrl}</span>
+                  Short: <span className="text-foreground">{shortUrlClean}</span>
                 </p>
                 <p className="flex items-center gap-2">
                   <Share2 className="h-4 w-4 text-primary" />
                   Channel: <span className="text-foreground">{channel}</span>
                 </p>
+                {parsedProductCodes.length > 0 ? (
+                  <p className="flex items-center gap-2">
+                    <Share2 className="h-4 w-4 text-primary" />
+                    Product codes: <span className="text-foreground">{parsedProductCodes.join(", ")}</span>
+                  </p>
+                ) : null}
               </div>
             </CardContent>
           </Card>
