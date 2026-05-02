@@ -1,8 +1,8 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { Bell, ChevronDown, Search } from "lucide-react";
-import { useState } from "react";
+import { Bell, ChevronDown, Moon, Search, Sun } from "lucide-react";
+import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 
 import { SURVEY_PROJECTS } from "@/components/layout/dashboard-sidebar";
@@ -24,6 +24,34 @@ export function DashboardHeader({
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [tab, setTab] = useState<"recent" | "starred" | "all">("recent");
+  const [isDark, setIsDark] = useState(() => {
+    if (typeof window === "undefined") {
+      return false;
+    }
+
+    return window.localStorage.getItem("dashboard-theme") === "dark";
+  });
+
+  const applyTheme = (useDark: boolean) => {
+    const shell = document.getElementById("dashboard-shell");
+
+    document.documentElement.classList.toggle("dark", useDark);
+    if (shell) {
+      shell.classList.toggle("dark", useDark);
+    }
+  };
+
+  useEffect(() => {
+    applyTheme(isDark);
+  }, [isDark]);
+
+  const toggleTheme = () => {
+    const nextIsDark = !isDark;
+
+    window.localStorage.setItem("dashboard-theme", nextIsDark ? "dark" : "light");
+    setIsDark(nextIsDark);
+  };
+
   return (
     <header className="border-b border-border/80 bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/80">
       <div className="mx-auto flex max-w-7xl items-center gap-4 px-6 py-3 lg:gap-6">
@@ -45,6 +73,17 @@ export function DashboardHeader({
             <Search className="h-4 w-4 shrink-0" />
             <span className="truncate">Search surveys, comments, actions</span>
           </div>
+
+          <Button
+            variant="outline"
+            size="icon"
+            className="h-12 w-12 rounded-2xl border-border/80 bg-background/40"
+            onClick={toggleTheme}
+            aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+            title={isDark ? "Switch to light mode" : "Switch to dark mode"}
+          >
+            {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+          </Button>
 
           <Button variant="outline" size="icon" className="h-12 w-12 rounded-2xl border-border/80 bg-background/40">
             <Bell className="h-4 w-4" />

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -109,10 +110,12 @@ export default function DashboardPage() {
           </div>
 
           <div className="flex flex-wrap gap-2">
-            <Button variant="outline" size="sm" className="gap-2 border-border/80 bg-background/40">
-              <QrCode className="h-4 w-4" />
-              Share QR
-            </Button>
+            <Link href="/dashboard/qr-distribution">
+              <Button variant="outline" size="sm" className="gap-2 border-border/80 bg-background/40">
+                <QrCode className="h-4 w-4" />
+                Share QR
+              </Button>
+            </Link>
             <Button size="sm" className="gap-2">
               <Sparkles className="h-4 w-4" />
               Launch builder

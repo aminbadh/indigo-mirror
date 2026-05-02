@@ -50,7 +50,7 @@ const NAV_ITEMS: NavItem[] = [
   },
   {
     label: "QR & Distribution",
-    href: "#",
+    href: "/dashboard/qr-distribution",
     icon: QrCode,
   },
   {
@@ -98,6 +98,16 @@ export function DashboardSidebar() {
               alt="Indigo Company"
               width={100}
               height={28}
+              className="block dark:hidden"
+              style={{ width: "auto", height: "auto" }}
+              priority
+            />
+            <Image
+              src="/assets/indigo_logo_light.png"
+              alt="Indigo Company"
+              width={100}
+              height={28}
+              className="hidden dark:block"
               style={{ width: "auto", height: "auto" }}
               priority
             />
